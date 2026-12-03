@@ -1,4 +1,4 @@
-load "../src/Uninstaller.try";
+import "../src/Uninstaller.try";
 use TrypPM.Core.Uninstaller;
 
 let originalOsExec = OS.exec;

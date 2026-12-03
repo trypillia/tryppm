@@ -1,5 +1,5 @@
-load "../../src/SemverTrait.try";
-load "../../src/GitLabProvider.try";
+import "../../src/SemverTrait.try";
+import "../../src/GitLabProvider.try";
 use TrypPM.Providers.GitLabProvider;
 
 let depsCalledFlag = false;

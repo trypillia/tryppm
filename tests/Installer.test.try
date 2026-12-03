@@ -1,4 +1,4 @@
-load "../src/Installer.try";
+import "../src/Installer.try";
 use TrypPM.Core.Installer;
 
 class MockFileRead {

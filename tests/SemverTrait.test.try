@@ -1,4 +1,4 @@
-load "../src/SemverTrait.try";
+import "../src/SemverTrait.try";
 use TrypPM.Providers.SemverTrait;
 
 class SemverHelper implements SemverTrait {
