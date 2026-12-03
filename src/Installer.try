@@ -1,12 +1,12 @@
 namespace TrypPM.Core;
 
-load "Provider.try";
-load "SemverTrait.try";
-load "GitHubProvider.try";
-load "GitLabProvider.try";
-load "BitbucketProvider.try";
-load "CodebergProvider.try";
-load "LocalProvider.try";
+import "Provider.try";
+import "SemverTrait.try";
+import "GitHubProvider.try";
+import "GitLabProvider.try";
+import "BitbucketProvider.try";
+import "CodebergProvider.try";
+import "LocalProvider.try";
 
 use TrypPM.Providers.GitHubProvider;
 use TrypPM.Providers.GitLabProvider;
@@ -158,6 +158,35 @@ class Installer {
         this.generateAutoloader(installedMap);
     }
     
+    fn normalizeEntry(entry) {
+        if (entry == nil) { return "main.try"; }
+        let normalized = entry;
+        if (String.startsWith(normalized, "./")) {
+            normalized = String.substring(normalized, 2, String.length(normalized));
+        }
+        while (String.startsWith(normalized, "/")) {
+            normalized = String.substring(normalized, 1, String.length(normalized));
+        }
+        if (normalized == "") { return "main.try"; }
+        return normalized;
+    }
+
+    fn resolveEntry(folderName) {
+        let manifestPath = "tryp_modules/" + folderName + "/tryp.json";
+        if (File.exists(manifestPath)) {
+            let f = File.open(manifestPath, "r");
+            let cRes = f.value.read();
+            f.value.close();
+            if (cRes.isOk) {
+                let pkgManifest = Json.parse(cRes.value);
+                if (Map.has(pkgManifest, "entry")) {
+                    return this.normalizeEntry(pkgManifest["entry"]);
+                }
+            }
+        }
+        return "main.try";
+    }
+
     fn generateAutoloader(installedMap) {
         let keys = Map.keys(installedMap);
         let len = List.length(keys);
@@ -168,21 +197,25 @@ class Installer {
             let key = keys[i];
             let parts = String.split(key, ":");
             if (List.length(parts) > 1) {
+                let folderName = "";
                 if (parts[0] == "github" || parts[0] == "gitlab" || parts[0] == "bitbucket" || parts[0] == "codeberg") {
                     let repoPath = parts[1];
                     let pathParts = String.split(repoPath, "/");
                     if (List.length(pathParts) > 1) {
-                        let folderName = pathParts[1];
-                        content = content + "load \"" + folderName + "/main.try\";\n";
+                        folderName = pathParts[1];
                     }
                 } else if (parts[0] == "local") {
                     let localPath = parts[1];
                     let pathParts = String.split(localPath, "/");
-                    let folderName = pathParts[List.length(pathParts) - 1];
+                    folderName = pathParts[List.length(pathParts) - 1];
                     if (folderName == "") {
                         folderName = pathParts[List.length(pathParts) - 2];
                     }
-                    content = content + "load \"" + folderName + "/main.try\";\n";
+                }
+                if (String.includes(folderName, "/")) { folderName = ""; }
+                if (folderName != "") {
+                    let entry = this.resolveEntry(folderName);
+                    content = content + "import \"" + folderName + "/" + entry + "\";\n";
                 }
             }
         }

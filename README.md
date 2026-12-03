@@ -66,10 +66,11 @@ Author: Serhii Cherneha
 
 Found 1 dependencies to install.
 Installing package: github:trypillia/tryp-logger@^1.0.0
-Fetching from: https://raw.githubusercontent.com/trypillia/tryp-logger/v1.0.5/main.try ...
-Saved to tryp_modules/tryp-logger.try
+Cloning from: https://github.com/trypillia/tryp-logger.git (branch: v1.0.5) ...
+Successfully installed tryp-logger!
 
 All dependencies installed!
+Generated tryp_modules/autoload.try
 ```
 
 ## Contributing

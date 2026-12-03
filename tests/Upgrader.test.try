@@ -1,4 +1,4 @@
-load "../src/Upgrader.try";
+import "../src/Upgrader.try";
 use TrypPM.Core.Upgrader;
 
 let originalOsExec = OS.exec;

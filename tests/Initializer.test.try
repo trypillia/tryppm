@@ -1,4 +1,4 @@
-load "../src/Initializer.try";
+import "../src/Initializer.try";
 use TrypPM.Core.Initializer;
 
 class MockFile {

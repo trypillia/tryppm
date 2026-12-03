@@ -1,4 +1,4 @@
-load "../../src/Provider.try";
+import "../../src/Provider.try";
 use TrypPM.Core.Provider;
 
 describe("Provider (Abstract Base Class)", fn() {

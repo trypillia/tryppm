@@ -1,5 +1,5 @@
-load "../../src/SemverTrait.try";
-load "../../src/CodebergProvider.try";
+import "../../src/SemverTrait.try";
+import "../../src/CodebergProvider.try";
 use TrypPM.Providers.CodebergProvider;
 
 let depsCalledFlag = false;

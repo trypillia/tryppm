@@ -1,4 +1,4 @@
-load "../src/TrypPM.try";
+import "../src/TrypPM.try";
 use TrypPM.Core.TrypPM;
 
 let originalOsExec = OS.exec;

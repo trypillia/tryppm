@@ -1,7 +1,7 @@
 // Trypillia Package Manager
 // Entry Point
 
-load "src/TrypPM.try";
+import "src/TrypPM.try";
 use TrypPM.Core.TrypPM;
 
 let pm = TrypPM();

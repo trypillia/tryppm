@@ -1,5 +1,5 @@
-load "../../src/SemverTrait.try";
-load "../../src/BitbucketProvider.try";
+import "../../src/SemverTrait.try";
+import "../../src/BitbucketProvider.try";
 use TrypPM.Providers.BitbucketProvider;
 
 let depsCalledFlag = false;

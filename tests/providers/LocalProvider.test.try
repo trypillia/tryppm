@@ -1,4 +1,4 @@
-load "../../src/LocalProvider.try";
+import "../../src/LocalProvider.try";
 use TrypPM.Providers.LocalProvider;
 
 let depsCalledFlag = false;
