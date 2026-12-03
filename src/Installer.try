@@ -158,6 +158,19 @@ class Installer {
         this.generateAutoloader(installedMap);
     }
     
+    fn normalizeEntry(entry) {
+        if (entry == nil) { return "main.try"; }
+        let normalized = entry;
+        if (String.startsWith(normalized, "./")) {
+            normalized = String.slice(normalized, 2, String.length(normalized));
+        }
+        while (String.startsWith(normalized, "/")) {
+            normalized = String.slice(normalized, 1, String.length(normalized));
+        }
+        if (normalized == "") { return "main.try"; }
+        return normalized;
+    }
+
     fn resolveEntry(folderName) {
         let manifestPath = "tryp_modules/" + folderName + "/tryp.json";
         if (File.exists(manifestPath)) {
@@ -167,8 +180,7 @@ class Installer {
             if (cRes.isOk) {
                 let pkgManifest = Json.parse(cRes.value);
                 if (Map.has(pkgManifest, "entry")) {
-                    let entry = pkgManifest["entry"];
-                    if (entry != "") { return entry; }
+                    return this.normalizeEntry(pkgManifest["entry"]);
                 }
             }
         }
@@ -200,6 +212,8 @@ class Installer {
                         folderName = pathParts[List.length(pathParts) - 2];
                     }
                 }
+                folderName = this.normalizeEntry(folderName);
+                if (String.contains(folderName, "/")) { folderName = ""; }
                 if (folderName != "") {
                     let entry = this.resolveEntry(folderName);
                     content = content + "import \"" + folderName + "/" + entry + "\";\n";
