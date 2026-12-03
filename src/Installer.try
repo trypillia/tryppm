@@ -1,12 +1,12 @@
 namespace TrypPM.Core;
 
-load "Provider.try";
-load "SemverTrait.try";
-load "GitHubProvider.try";
-load "GitLabProvider.try";
-load "BitbucketProvider.try";
-load "CodebergProvider.try";
-load "LocalProvider.try";
+import "Provider.try";
+import "SemverTrait.try";
+import "GitHubProvider.try";
+import "GitLabProvider.try";
+import "BitbucketProvider.try";
+import "CodebergProvider.try";
+import "LocalProvider.try";
 
 use TrypPM.Providers.GitHubProvider;
 use TrypPM.Providers.GitLabProvider;

@@ -1,6 +1,6 @@
 namespace TrypPM.Core;
 
-load "Installer.try";
+import "Installer.try";
 use TrypPM.Core.Installer;
 
 class Uninstaller {

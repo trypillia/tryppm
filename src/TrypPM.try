@@ -1,9 +1,9 @@
 namespace TrypPM.Core;
 
-load "Installer.try";
-load "Upgrader.try";
-load "Initializer.try";
-load "Uninstaller.try";
+import "Installer.try";
+import "Upgrader.try";
+import "Initializer.try";
+import "Uninstaller.try";
 
 use TrypPM.Core.Installer;
 use TrypPM.Core.Upgrader;
