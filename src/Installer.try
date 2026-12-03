@@ -173,7 +173,7 @@ class Installer {
                     let pathParts = String.split(repoPath, "/");
                     if (List.length(pathParts) > 1) {
                         let folderName = pathParts[1];
-                        content = content + "load \"" + folderName + "/main.try\";\n";
+                        content = content + "import \"" + folderName + "/main.try\";\n";
                     }
                 } else if (parts[0] == "local") {
                     let localPath = parts[1];
@@ -182,7 +182,7 @@ class Installer {
                     if (folderName == "") {
                         folderName = pathParts[List.length(pathParts) - 2];
                     }
-                    content = content + "load \"" + folderName + "/main.try\";\n";
+                    content = content + "import \"" + folderName + "/main.try\";\n";
                 }
             }
         }
