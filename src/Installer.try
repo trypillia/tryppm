@@ -162,10 +162,10 @@ class Installer {
         if (entry == nil) { return "main.try"; }
         let normalized = entry;
         if (String.startsWith(normalized, "./")) {
-            normalized = String.slice(normalized, 2, String.length(normalized));
+            normalized = String.substring(normalized, 2, String.length(normalized));
         }
         while (String.startsWith(normalized, "/")) {
-            normalized = String.slice(normalized, 1, String.length(normalized));
+            normalized = String.substring(normalized, 1, String.length(normalized));
         }
         if (normalized == "") { return "main.try"; }
         return normalized;
@@ -212,8 +212,7 @@ class Installer {
                         folderName = pathParts[List.length(pathParts) - 2];
                     }
                 }
-                folderName = this.normalizeEntry(folderName);
-                if (String.contains(folderName, "/")) { folderName = ""; }
+                if (String.includes(folderName, "/")) { folderName = ""; }
                 if (folderName != "") {
                     let entry = this.resolveEntry(folderName);
                     content = content + "import \"" + folderName + "/" + entry + "\";\n";
